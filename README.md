@@ -1,67 +1,45 @@
-# Sistema de Controle de Estoque em Python
+# Controle de estoque em Python
 
-Projeto acadêmico desenvolvido no primeiro semestre do curso de Análise e
-Desenvolvimento de Sistemas da Universidade Paulista (UNIP).
+Desenvolvemos este sistema de terminal em equipe no **PIM I de Análise e Desenvolvimento de Sistemas da UNIP**. O programa cadastra produtos, lista o estoque e calcula o valor de cada venda. Antes de atualizar o saldo, ele verifica se há unidades suficientes.
 
-O programa apresenta uma aplicação de terminal para controlar produtos e
-registrar vendas, aplicando conceitos introdutórios de lógica de programação
-com Python.
+## Exemplo de venda
 
-> Projeto acadêmico independente. Este repositório não representa um software
-> oficial da UNIP nem de empresas estudadas durante o PIM.
+Imagine uma loja com cinco unidades de xampu a R$ 12,50 cada. Cada um dos dois clientes quer comprar três unidades.
 
-## Funcionalidades
+| Operação | Resultado | Saldo |
+| --- | --- | ---: |
+| Cadastro de cinco unidades | Produto disponível | 5 |
+| Venda de três unidades | Venda de R$ 37,50 confirmada | 2 |
+| Nova tentativa de vender três | Estoque insuficiente | 2 |
 
-- Cadastro de produtos com nome, preço e quantidade;
-- consulta dos produtos disponíveis;
-- busca de produtos pelo nome;
-- registro de vendas;
-- atualização automática do estoque;
-- verificação de estoque insuficiente;
-- validação de valores e entradas digitadas.
-
-## Tecnologias
-
-- Python 3.10 ou superior;
-- biblioteca padrão do Python, sem dependências externas.
-
-## Estrutura do projeto
-
-```text
-controle-estoque-python-pim-unip/
-├── README.md
-├── .gitignore
-└── src/
-    └── controle_estoque.py
-```
+A [função de venda](src/controle_estoque.py#L96-L117) interrompe a operação antes de alterar o estoque quando a quantidade pedida supera o saldo. Assim, a segunda tentativa mantém as duas unidades disponíveis.
 
 ## Como executar
 
-Clone o repositório:
+O projeto usa apenas a biblioteca padrão do **Python 3.10 ou superior**. No terminal, execute os comandos a seguir.
 
 ```bash
 git clone https://github.com/Kauanribeiro015/controle-estoque-python-pim-unip.git
 cd controle-estoque-python-pim-unip
-```
-
-Execute o sistema:
-
-```bash
 python src/controle_estoque.py
 ```
 
-No Windows, também é possível usar:
+Se o comando no seu sistema for `python3`, use `python3 src/controle_estoque.py`. No Windows, também é possível usar `py -3 src\controle_estoque.py`.
 
-```powershell
-py -3 src\controle_estoque.py
-```
+## Como reproduzir a venda
 
-## Fluxo de uso
+1. Escolha `1` e cadastre `Xampu` com preço `12,50` e quantidade `5`.
+2. Escolha `3`, digite `xampu` e venda `3` unidades.
+3. Repita a venda. O programa deve exibir `Estoque insuficiente para realizar a venda.`
+4. Escolha `2` e confira o saldo de duas unidades. Use `4` para sair.
 
-1. Escolha a opção `1` para cadastrar um produto.
-2. Use a opção `2` para consultar o estoque.
-3. Escolha a opção `3` para registrar uma venda.
-4. Use a opção `4` para encerrar o programa.
+Os produtos ficam na memória durante a execução. Ao abrir o programa novamente, o estoque começa vazio.
 
-Os produtos são informados durante a execução do sistema e nenhum dado real ou
-confidencial é distribuído neste repositório.
+## Outras regras do sistema
+
+- [Busca por nome](src/controle_estoque.py#L52-L68) — `Xampu` e `xampu` identificam o mesmo produto. O programa impede o cadastro duplicado.
+- [Validação de entradas](src/controle_estoque.py#L15-L49) — o preço aceita ponto ou vírgula. O cadastro permite estoque inicial zero e a venda exige uma quantidade inteira positiva.
+
+Projeto acadêmico independente, sem vínculo oficial com a UNIP ou com as empresas estudadas no PIM.
+
+[Outros projetos de Kauan Ribeiro](https://github.com/Kauanribeiro015)
